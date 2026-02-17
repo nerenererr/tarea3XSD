@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:simpleType name="TipoDomicilio">
+        <xs:restriction base="xs:string">
+        <xs:enumeration value="familiar"/>
+        <xs:enumeration value="habitual"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+
+    <xs:complexType name="TipoDomicilioComplejo">
+        <xs:sequence>
+        <xs:element name="nombre" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="tipo" type="TipoDomicilio" use="required"/>
+    </xs:complexType>
+
+
+    <xs:complexType name="TipoDomicilios">
+        <xs:sequence>
+        <xs:element name="domicilio" type="TipoDomicilioComplejo"
+                    minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="TipoPersonal">
+        <xs:sequence>
+        <xs:element name="dni"              type="xs:string"/>
+        <xs:element name="nombre"           type="xs:string"/>
+        <xs:element name="titulacion"       type="xs:string"/>
+        <xs:element name="curso-academico"  type="xs:string"/>
+        <xs:element name="domicilios"       type="TipoDomicilios"/>
+        </xs:sequence>
+    </xs:complexType>
+
+
+    <xs:complexType name="TipoPago">
+        <xs:sequence>
+        <xs:element name="tipo_matricula" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="matricula">
+        <xs:complexType>
+        <xs:sequence>
+            <xs:element name="personal" type="TipoPersonal"/>
+            <xs:element name="pago"     type="TipoPago"/>
+        </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
